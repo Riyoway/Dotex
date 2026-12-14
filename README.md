@@ -7,10 +7,10 @@ A private web workspace for chatting with an agent, organizing requests, and rea
 Paste this into your Dot chat:
 
 ```text
-Set up Dotex (https://github.com/Riyoway/Dotex) on my connected computer using the README and runner guide. Use this Dot, not a separate Work/Codex task. Keep it local and private, and keep the runner token out of chat and source control. Send one test request from Dotex and reply to it in the same Dotex chat. After that, put the findings and links for my tasks in Dotex and send me only the result link here. If this Dot can’t reach my computer, tell me what access is missing.
+Use https://github.com/Riyoway/Dotex to set up my own private Dotex in your Dot cloud workspace. Publish it as a ChatGPT Site that only I can access. Adapt the queue to private persistent storage and use this Dot to check requests and write replies back to the same web chat. Verify one test request and reply, then give me the Site link. Don’t use my PC or start a separate Work/Codex task. If private hosting, storage, or scheduling isn’t available, tell me what’s missing.
 ```
 
-Your Dot needs shell access to the computer running Dotex. This does not import existing conversations or enable automatic replies by itself.
+This asks your Dot to adapt and deploy the source using its own available tools. It is not a one-click installer and does not sync existing chats. The instructions below are for the separate standalone version.
 
 ## Run locally
 
