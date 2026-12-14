@@ -60,6 +60,4 @@ npm test
 npm run test:local
 ```
 
-## License
-
-MIT. Retained third-party notices for [shadcn/ui](public/shadcn-license.txt) and [OpenMotion](public/open-motion-license.txt). Dotex is an independent project and is not affiliated with OpenAI.
+Dotex is an independent project and is not affiliated with OpenAI.
