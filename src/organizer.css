@@ -1,11 +1,11 @@
 .organizer { min-width:0 }
-.org-section,.organizer-log-title { margin-top:.88rem }
-.org-heading,.organizer-log-title {
+.org-section,.log-browser { margin-top:.88rem }
+.org-heading {
   display:flex; align-items:center; gap:.35rem;
   min-height:1.875rem; padding:.06rem .12rem .06rem .5rem;
   color:#a6a6a6; font-size:.8125rem; letter-spacing:-.01em; font-weight:560;
 }
-.org-heading h2 { flex:1; font:inherit }
+.org-heading h2 { flex:1; min-width:0; font:inherit }
 .org-heading > svg { width:.89rem; height:.89rem; margin-right:.46rem; color:#969696 }
 .org-project {
   display:grid; grid-template-columns:minmax(0,1fr) auto auto;
@@ -56,17 +56,41 @@
 .org-error span { overflow-wrap:anywhere }
 .chat-row-menu [role=menuitem][data-disabled] { opacity:.4; cursor:default }
 .org-destination { display:grid; min-width:0; gap:.38rem; color:#ddd; font-size:.87rem }
-.org-destination span { position:relative; display:block; min-width:0 }
-.org-destination select {
-  appearance:none; width:100%; max-width:100%; padding:.47rem 1.95rem .47rem .59rem;
-  border-radius:.44rem; border:1px solid #444; height:2.3rem; background:#161616; color:white;
-  text-overflow:ellipsis; white-space:nowrap; overflow:hidden; font-size:.9125rem;
+.org-section-toggle {
+  display:flex; width:100%; min-height:1.75rem; align-items:center; gap:.33rem;
+  padding:0 .36rem; margin-inline-start:-.36rem; border-radius:.38rem;
+  text-align:left; cursor:pointer; transition:background-color .14s,color .14s;
 }
-.org-destination svg {
-  position:absolute; top:50%; right:.57rem; transform:translateY(-50%); pointer-events:none;
-  color:#aaa; width:.98rem; height:.98rem;
+.org-section-toggle:is(:hover,:focus-visible) { color:#f1f1f1; background:var(--log-hover) }
+.org-section-toggle svg { width:.85rem; height:.85rem; flex:none; transition:transform .18s var(--log-ease) }
+.org-section-toggle[aria-expanded=true] svg { transform:rotate(90deg) }
+.org-section-content:not([hidden]) { animation:tree-open .18s var(--log-ease) both }
+.org-select-trigger {
+  display:flex; align-items:center; justify-content:space-between; gap:.62rem; min-width:0;
+  width:100%; height:2.3rem; padding:0 .62rem; text-align:left;
+  border-radius:.44rem; border:1px solid #444; background:#161616; color:#f1f1f1;
+  font-size:.9125rem; cursor:pointer;
 }
-.org-destination select:focus-visible { outline:2px solid #76a7ed; outline-offset:2px }
+.org-select-trigger > span,.org-select-option > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.org-select-trigger svg { flex:none; color:#aaa; width:1rem; height:1rem }
+.org-select-trigger:focus-visible { outline:2px solid #76a7ed; outline-offset:2px }
+.org-select-trigger[data-state=open] { border-color:#7a9ecb }
+.org-select-trigger:disabled { opacity:.55; cursor:default }
+.org-select-menu {
+  z-index:70; overflow:hidden; width:var(--radix-select-trigger-width);
+  max-width:var(--radix-select-content-available-width); max-height:var(--radix-select-content-available-height);
+  padding:.24rem; border:1px solid #414141; border-radius:.58rem;
+  background:#242424; color:#eee; box-shadow:0 7px 22px #0007;
+  transform-origin:var(--radix-select-content-transform-origin);
+  animation:chat-menu-in .14s cubic-bezier(.22,.83,.25,1) both;
+}
+.org-select-option {
+  display:flex; justify-content:space-between; align-items:center; gap:.55rem;
+  min-height:2rem; padding:.25rem .46rem; border-radius:.32rem;
+  font-size:.875rem; outline:none; cursor:default;
+}
+.org-select-option[data-highlighted] { background:#383838; color:white }
+.org-select-option svg { flex:none; width:.9rem; height:.9rem; color:#9bc5ff }
 @media (hover:hover) and (pointer:fine) {
   .org-project:not(:hover,:focus-within,[data-state=open]) .org-icon:not(:last-child) { opacity:0 }
 }
@@ -74,10 +98,12 @@
   .org-icon { width:2.45rem; height:2.43rem }
   .org-empty { min-height:2.47rem }
   .org-heading > svg { margin-right:.8rem }
-  .org-destination select { font-size:1rem; height:2.56rem }
+  .org-select-trigger { font-size:1rem; height:2.56rem }
+  .org-section-toggle { min-height:2.43rem }
+  .org-select-option { min-height:2.45rem }
 }
 @media (prefers-reduced-motion:reduce) {
-  .org-children,.org-project,.org-icon { transition:none; animation:none }
+  .org-children,.org-project,.org-icon,.org-section-toggle,.org-section-toggle svg,.org-section-content,.org-select-menu { transition:none; animation:none }
 }
 @media (forced-colors:active) {
   .organizer [data-target] { outline:2px solid Highlight; outline-offset:-2px }

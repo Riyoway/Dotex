@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Clipboard } from 'lucide-react'
-import { blocks, inline } from './transcript-format'
+import { blocks, inline, receivedAt } from './transcript-format'
 import './transcript.css'
 
 export type Turn = {id:string;body:string;receipt:string|null;created_at:string;updated_at:string;started_at?:string|null;statusText:string;status:string;preference?:string}
@@ -61,6 +61,7 @@ export function Transcript({turns}:{turns:Turn[]}){
     {turns.map((turn,i)=>{
       const divider=i===0||Date.parse(turn.created_at)-Date.parse(turns[i-1].created_at)>3_600_000
       const elapsed=turn.receipt?workTime(turn):null
+      const accepted=receivedAt(turn)
       const showStatus=turn.status!=='done'
       return <li className="transcript-turn" key={turn.id}>
         {divider&&<time className="transcript-date" dateTime={turn.created_at}>{stamp(turn.created_at,true)}</time>}
@@ -68,6 +69,10 @@ export function Transcript({turns}:{turns:Turn[]}){
           <div className="transcript-bubble">{turn.body}</div>
           {!turn.receipt&&showStatus&&<div className="transcript-meta" role="status">{turn.statusText}</div>}
         </div>
+        {accepted&&<div className="transcript-accepted" role="status">
+          <Check aria-hidden/><span lang="ja">依頼を受け付けました。</span>
+          <time dateTime={accepted} title={stamp(accepted,true)}>{stamp(accepted)}</time>
+        </div>}
         {turn.receipt&&<article className="transcript-reply" aria-label="Dot response">
           {(elapsed||showStatus)&&<div className="transcript-meta">{elapsed?'Worked for '+elapsed:turn.statusText}{elapsed&&showStatus?' · '+turn.statusText:''}</div>}
           <ReplyText value={turn.receipt}/>

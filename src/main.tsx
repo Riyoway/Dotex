@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <RequestsProvider>
       <WorkDesk requestAction={<ChatRefresh/>} chatHeading={<ChatHeading/>}
-        chatLinks={<ChatLinks/>} requestsPane={<RequestsPane/>} composer={<RequestComposer/>}/>
+        chatLinks={<ChatLinks/>} requestsPane={<RequestsPane/>} composer={active => <RequestComposer active={active}/>}/>
     </RequestsProvider>
   </StrictMode>
 )

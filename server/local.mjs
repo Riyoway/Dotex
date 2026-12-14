@@ -18,7 +18,7 @@ const db = openDatabase(dbPath)
 const token = Buffer.from(process.env.DOTEX_RUNNER_TOKEN ?? '')
 if (token.length && token.length < 32) throw new Error('DOTEX_RUNNER_TOKEN must be at least 32 bytes.')
 const servicePaths = new Set(['/api/dot-inbox','/api/dot-work-log'])
-const mime = {html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',txt:'text/plain'}
+const mime = {html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml',txt:'text/plain',png:'image/png',webmanifest:'application/manifest+json'}
 const security = {
   'X-Content-Type-Options':'nosniff',
   'Referrer-Policy':'no-referrer',
@@ -52,11 +52,11 @@ createServer(async (req,res) => {
     }
     if (!['GET','HEAD'].includes(req.method)) return deny(405)
     const path = url.pathname === '/' ? '/index.html' : url.pathname
-    if (!/^\/(?:assets\/)?[a-zA-Z0-9_.-]+\.(?:html|js|css|svg|txt)$/.test(path)) return deny(404)
+    if (!/^\/(?:assets\/)?[a-zA-Z0-9_.-]+\.(?:html|js|css|svg|txt|png|webmanifest)$/.test(path)) return deny(404)
     const file = join(dist,path)
     if (!existsSync(file)) return deny(404)
     const contentType = mime[path.split('.').at(-1)]
-    res.writeHead(200,{...security,'Content-Type':contentType+'; charset=utf-8'})
+    res.writeHead(200,{...security,'Content-Type':contentType.startsWith('image/') ? contentType : contentType+'; charset=utf-8'})
     return res.end(req.method === 'HEAD' ? undefined : readFileSync(file))
   } catch {
     if (!res.headersSent) deny(500)

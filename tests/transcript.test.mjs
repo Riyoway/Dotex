@@ -1,3 +1,4 @@
+import { receivedAt } from '../src/transcript-format.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { blocks, inline, safeLink } from '../src/transcript-format.ts'
@@ -15,4 +16,17 @@ test('turns only plain HTTP links into navigation and leaves HTML as text',()=>{
   assert.deepEqual(inline('<script>alert(1)</script>'),[{kind:'text',text:'<script>alert(1)</script>'}])
   assert.equal(inline('[Run](javascript:alert(1))').some(t=>t.kind==='link'),false)
   assert.deepEqual(inline('**Read** [docs](https://example.com), `npm test`').map(t=>t.kind),['strong','text','link','text','code'])
+})
+
+test('shows acceptance only after a real claim, and retains it after the response',()=>{
+  const created_at='2026-12-14T13:44:31.531Z'
+  const started_at='2026-12-14T13:45:45.000Z'
+  assert.equal(receivedAt({status:'queued',created_at}),null)
+  assert.equal(receivedAt({status:'queued',created_at,started_at}),null)
+  assert.equal(receivedAt({status:'running',created_at,started_at}),started_at)
+  assert.equal(receivedAt({status:'done',created_at,started_at}),started_at)
+  assert.equal(receivedAt({status:'waiting',created_at,started_at}),started_at)
+  assert.equal(receivedAt({status:'done',created_at}),null)
+  assert.equal(receivedAt({status:'running',created_at,started_at:'no date'}),null)
+  assert.equal(receivedAt({status:'running',created_at,started_at:'2026-12-14T13:00:00.000Z'}),null)
 })

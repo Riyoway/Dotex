@@ -17,7 +17,7 @@ type Effort=keyof typeof effortLabels
 const levels=Object.keys(effortLabels) as Effort[]
 type Preference={requested_model:Model|null;requested_effort:Effort|null}
 const automatic:Preference={requested_model:null,requested_effort:null}
-const labels={queued:'Queued',running:'In progress',waiting:'Needs review',done:'Done',failed:'Failed'} as const
+const labels={queued:'Sent · Waiting for Dot',running:'In progress',waiting:'Needs review',done:'Done',failed:'Failed'} as const
 type Entry=Preference & {id:string;title:string;body:string;status:keyof typeof labels;receipt:string|null;created_at:string;updated_at:string;started_at?:string|null;thread_id:string}
 type Attempt=Preference & {id:string;title:string;body:string;thread_id?:string}
 type Connection='loading'|'ready'|'login'|'unavailable'
@@ -70,8 +70,19 @@ export function RequestsProvider({children}:{children:ReactNode}) {
     const interval=window.setInterval(visible,30_000)
     return ()=>{window.removeEventListener('hashchange',navigate);document.removeEventListener('visibilitychange',visible);window.clearInterval(interval)}
   },[])
+  // Poll the visible chat more often only while awaiting an actual claim.
+  // This does not change the schedule that processes incoming messages.
+  const waitingForDot=snapshot.thread===thread&&snapshot.rows.some(row=>row.status==='queued')
+  useEffect(()=>{
+    if(!waitingForDot||!thread)return
+    const interval=window.setInterval(()=>{
+      if(document.visibilityState==='visible'&&activeThread()===thread&&!operation.current.sending)void refresh()
+    },5000)
+    return ()=>window.clearInterval(interval)
+  },[waitingForDot,thread])
   async function send(text:string,preference:Preference){
     const body=text.trim()
+    if (location.hash === '#work' || location.hash.startsWith('#work/')) return false
     if (connection!=='ready'||operation.current.sending||!body||body.length>4000)return false
     operation.current.sending=true
     setBusy(true);setSendError('')
@@ -200,7 +211,7 @@ export function RequestsPane(){
   const chronological=[...rows].reverse()
   return <section className="request-thread" aria-label="Chat history">
     {connection!=='ready'&&<p className="request-connection" role="status">
-      {connection==='loading'?'Loading chat history…':connection==='login'?'Open your private Dotex instance to send messages.':'Couldn’t load this chat. Refresh in a moment.'}
+      {connection==='loading'?'Loading chat history…':connection==='login'?'Open your local Dotex instance to send messages.':'Couldn’t load this chat. Refresh in a moment.'}
     </p>}
     {!rows.length&&connection==='ready'?<div className="request-empty"><Inbox aria-hidden/><strong>Start a new chat</strong><p>Each chat keeps its own context.</p></div>:null}
     <Transcript turns={chronological.map(row=>({...row,statusText:labels[row.status]??'Queued',
@@ -247,7 +258,7 @@ function ModelPicker({pref, change}:{pref:Preference;change:(v:Preference)=>void
   </Popover.Root>
 }
 
-export function RequestComposer(){
+export function RequestComposer({active}:{active:boolean}){
   const {rows,connection,thread,busy,send,sendError}=useInbox()
   const [drafts,setDrafts]=useState<Record<string,string>>({})
   const [prefs,setPrefs]=useState<Record<string,Preference>>({})
@@ -260,8 +271,8 @@ export function RequestComposer(){
   function setDraft(value:string){setDrafts(before=>({...before,[key]:value}))}
   const [notice,setNotice]=useState('')
   const box=useRef<HTMLTextAreaElement>(null)
-  const canSend=connection==='ready'&&!busy&&!!draft.trim()
-  useEffect(()=>{const node=box.current;if(node){node.style.height='auto';node.style.height=Math.max(32,Math.min(node.scrollHeight,118))+'px'}},[draft])
+  const canSend=active&&connection==='ready'&&!busy&&!!draft.trim()
+  useEffect(()=>{const node=box.current;if(node){node.style.height='auto';node.style.height=Math.max(32,Math.min(node.scrollHeight,118))+'px'}},[draft,active])
   async function submit(event?:FormEvent){
     event?.preventDefault()
     if(!canSend)return
@@ -269,6 +280,7 @@ export function RequestComposer(){
     const submitted=draft
     if(await send(submitted,pref)){setDrafts(before=>before[key]===submitted?{...before,[key]:''}:before);setNotice('Message sent.')}
   }
+  if (!active) return null
   return <section className="request-composer" aria-label="Message composer">
     <form onSubmit={submit}>
       <textarea ref={box} value={draft} maxLength={4000} rows={1} aria-label="Message" placeholder={thread?'Reply in this chat…':'Message Dot…'}
@@ -288,7 +300,7 @@ export function RequestComposer(){
       </div>
     </form>
     <div className="request-composer-foot"><span>Replies arrive when your connected runner processes the queue.</span></div>
-    {pref.requested_model&&<p className="request-pref-note">Model and effort preferences apply to delegated work, not necessarily to direct replies.</p>}
+    {pref.requested_model&&<p className="request-pref-note">The runner should ask before using a different model or effort.</p>}
     {notice&&<p className="request-notice" role="status">{notice}</p>}
     {sendError&&<p className="request-send-error" role="alert"><CircleAlert aria-hidden/>{sendError}</p>}
   </section>

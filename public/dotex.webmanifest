@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "Dotex",
+  "short_name": "Dotex",
+  "description": "Your private workspace for chats, projects, and work results.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#141517",
+  "background_color": "#141517",
+  "icons": [
+    {
+      "src": "/dotex-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dotex-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dotex-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

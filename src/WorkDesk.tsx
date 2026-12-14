@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { areaName, states, type Work, type WorkStatus } from './work-log'
 import { useLiveWorkLog } from './useLiveWorkLog'
+import { SidebarSection, SidebarSectionsProvider } from './SidebarSection'
 
 // The request store stays in RequestsProvider. Only the live text filter crosses into ChatRow.
 export const SidebarQuery = createContext('')
@@ -21,7 +22,7 @@ type Panel = 'home' | 'chats' | 'work' | 'links'
 const sections = { home:'Home', chats:'Chats', work:'Work log', links:'Links' } as const
 const shortcuts = { home:House, chats:MessagesSquare, work:CalendarCheck, links:LibraryBig }
 const panelKeys = Object.keys(sections) as Panel[]
-type Props = { requestAction?: ReactNode; composer?: ReactNode; requestsPane?: ReactNode; chatLinks?: ReactNode; chatHeading?: ReactNode }
+type Props = { requestAction?: ReactNode; composer?: (active:boolean) => ReactNode; requestsPane?: ReactNode; chatLinks?: ReactNode; chatHeading?: ReactNode }
 type Filter = WorkStatus | 'all'
 const filters = ['all', ...Object.keys(states) as WorkStatus[]] as const
 const labels = {all:'All', ...states}
@@ -30,7 +31,7 @@ const normalize = (s: string) => s.trim().normalize('NFKC').toLowerCase()
 const address = (id: string) => '#work/' + encodeURIComponent(id)
 function currentRoute() {
   const hash = typeof window === 'undefined' ? '' : window.location.hash
-  return hash.startsWith('#requests/') || hash.startsWith('#work/') ? hash : '#requests'
+  return hash === '#work' || hash.startsWith('#requests/') || hash.startsWith('#work/') ? hash : '#requests'
 }
 const date = (s: string) => s.replaceAll('-', '/')
 function updatedLabel(item: Work) {
@@ -190,14 +191,15 @@ export function WorkDesk({ requestAction, composer, requestsPane, chatLinks, cha
   const direct = route.startsWith('#work/')
   const item = direct ? ordered.find(w => address(w.id) === route) : list[0]
   const shown = requests ? (route || '#requests') : item ? address(item.id) : '#empty'
+  const chatComposer = requests && !!composer
 
   function clear() { setFilter('all'); setQuery('') }
   useEffect(() => {
     function navigate() {
       const hash = currentRoute()
       setRoute(hash)
-      if (hash.startsWith('#requests/')) setPanel(previous => previous === 'work' || previous === 'links' ? 'home' : previous)
-      if (hash.startsWith('#work/')) setPanel(previous => previous === 'chats' || previous === 'links' ? 'home' : previous)
+      if (hash === '#requests' || hash.startsWith('#requests/')) setPanel(previous => previous === 'work' || previous === 'links' ? 'home' : previous)
+      if (hash === '#work' || hash.startsWith('#work/')) setPanel(previous => previous === 'chats' || previous === 'links' ? 'home' : previous)
       setDrawer(false)
     }
     window.addEventListener('hashchange',navigate)
@@ -229,6 +231,8 @@ export function WorkDesk({ requestAction, composer, requestsPane, chatLinks, cha
 
   function browse(next: Panel) {
     setPanel(next); setCollapsed(false); setSearching(false); clear()
+    if (next === 'work' && requests) window.location.hash = '#work'
+    if (next === 'chats' && !requests && hasRequests) window.location.hash = '#requests'
   }
   function browseStatus(status: Filter) {
     browse('work'); setFilter(status)
@@ -345,7 +349,7 @@ export function WorkDesk({ requestAction, composer, requestsPane, chatLinks, cha
         </SidebarQuery.Provider>
       </>}
       {showLogs && <section className="log-browser" aria-label="Work items">
-        {panel === 'home' && <h2 className="organizer-log-title">Work log</h2>}
+        <SidebarSection section="work" title="Work log">
         {panel === 'work' && <div className="log-filters" role="group" aria-label="Filter by status">
           {filters.map(f => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{labels[f]}</button>)}
         </div>}
@@ -364,6 +368,7 @@ export function WorkDesk({ requestAction, composer, requestsPane, chatLinks, cha
           })}
         </FolderGroup>)}
         {!list.length && <div className="log-no-match"><p>No matching work</p><button onClick={clear}>Clear filters</button></div>}
+        </SidebarSection>
       </section>}
       {panel === 'links' && <nav aria-label="Links">
         {resources.map(w => <FolderGroup name={w.title} key={w.id}>
@@ -376,7 +381,7 @@ export function WorkDesk({ requestAction, composer, requestsPane, chatLinks, cha
     </div>
   </div>
 
-  return <div className="work-shell" data-collapsed={collapsed}>
+  return <SidebarSectionsProvider><div className="work-shell" data-collapsed={collapsed}>
     {commands}
     {dock}
     <aside className="log-rail">{rail}</aside>
@@ -429,14 +434,14 @@ export function WorkDesk({ requestAction, composer, requestsPane, chatLinks, cha
             </div>}
         </div>
       </div>
-      {composer && <div className="log-compose">
-        {awayFromLatest&&requests&&<button type="button" className="transcript-latest" aria-label="Jump to latest message" title="Jump to latest message"
+      {composer && <div className="log-compose" hidden={!chatComposer}>
+        {awayFromLatest&&chatComposer&&<button type="button" className="transcript-latest" aria-label="Jump to latest message" title="Jump to latest message"
           onClick={()=>{
             const node=scroll.current
             if(node)node.scrollTo({top:node.scrollHeight,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
           }}><ArrowDown aria-hidden/></button>}
-        <div>{composer}</div></div>}
-      {!composer && <div className="log-note">Dot updates this log at milestones. Chat history stays separate.</div>}
+        <div>{composer(chatComposer)}</div></div>}
+      {!requests && <div className="log-note">Work log is read-only. Start a chat to send a message.</div>}
     </main>
-  </div>
+  </div></SidebarSectionsProvider>
 }

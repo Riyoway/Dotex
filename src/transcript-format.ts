@@ -65,3 +65,11 @@ export function blocks(text:string):Block[]{
   }
   return result
 }
+
+// The inbox writes started_at only after a real atomic claim. Do not infer it
+// from posting to the queue, a status label, or a legacy turn's updated_at.
+export function receivedAt(turn:{status:string;started_at?:string|null;created_at:string}):string|null {
+  if(turn.status==='queued'||!turn.started_at)return null
+  const started=Date.parse(turn.started_at),created=Date.parse(turn.created_at)
+  return Number.isFinite(started)&&Number.isFinite(created)&&started>=created?turn.started_at:null
+}

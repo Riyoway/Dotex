@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" color-interpolation="sRGB">
+<title>Clean purple terminal logo</title>
+<defs>
+<clipPath id="silhouette"><path d="M 418.49 1059.44 C 408.51 1060.54 398.42 1060.74 388.39 1060.18 C 378.35 1059.62 368.37 1058.31 358.57 1056.12 C 348.77 1053.94 339.15 1050.88 329.87 1047.04 C 320.59 1043.20 311.64 1038.58 303.10 1033.28 C 294.57 1027.99 286.45 1022.01 278.90 1015.39 C 271.34 1008.78 264.35 1001.52 257.99 993.73 C 251.63 985.95 245.92 977.64 241.00 968.89 C 236.09 960.13 231.97 950.93 228.68 941.44 C 225.38 931.94 222.89 922.16 221.35 912.24 C 219.80 902.32 219.18 892.27 219.38 882.21 C 219.58 872.15 220.58 862.09 222.71 852.29 C 224.84 842.49 228.09 832.95 230.35 823.16 C 232.61 813.37 233.88 803.32 231.91 793.77 C 229.94 784.21 224.73 775.16 220.65 765.85 C 216.57 756.54 213.62 746.99 211.07 737.29 C 208.51 727.59 206.36 717.75 204.74 707.83 C 203.11 697.91 202.01 687.91 201.44 677.88 C 200.87 667.85 200.82 657.80 201.19 647.75 C 201.57 637.71 202.35 627.68 203.58 617.71 C 204.81 607.74 206.47 597.82 208.48 587.97 C 210.49 578.13 212.85 568.37 215.48 558.66 C 218.10 548.96 221.00 539.33 224.36 529.86 C 227.72 520.40 231.54 511.10 235.54 501.88 C 239.54 492.67 243.72 483.53 248.32 474.60 C 252.92 465.67 257.94 456.96 263.26 448.43 C 268.58 439.90 274.20 431.56 280.16 423.47 C 286.11 415.38 292.41 407.54 298.96 399.92 C 305.52 392.31 312.33 384.92 319.46 377.84 C 326.58 370.76 334.02 363.99 341.67 357.47 C 349.32 350.96 357.18 344.69 365.29 338.75 C 373.39 332.82 381.74 327.21 390.30 321.95 C 398.86 316.68 407.63 311.75 416.57 307.16 C 425.51 302.58 434.63 298.35 443.89 294.43 C 453.14 290.52 462.53 286.92 472.03 283.66 C 481.54 280.40 491.16 277.48 500.89 274.97 C 510.62 272.46 520.46 270.38 530.34 268.53 C 540.22 266.69 550.15 265.09 560.13 263.95 C 570.10 262.81 580.13 262.14 590.19 261.84 C 600.25 261.55 610.34 261.63 620.32 262.47 C 630.30 263.30 640.17 264.88 650.21 266.22 C 660.26 267.57 670.48 268.68 680.06 266.64 C 689.64 264.60 698.57 259.40 707.18 254.02 C 715.79 248.65 724.08 243.09 732.68 237.97 C 741.29 232.84 750.21 228.15 759.38 224.03 C 768.56 219.91 777.98 216.36 787.62 213.56 C 797.27 210.76 807.13 208.71 817.08 207.32 C 827.03 205.93 837.07 205.20 847.11 205.33 C 857.15 205.47 867.19 206.48 877.08 208.26 C 886.97 210.04 896.70 212.59 906.18 215.90 C 915.66 219.22 924.88 223.29 933.74 228.02 C 942.61 232.75 951.12 238.12 959.24 244.05 C 967.36 249.97 975.10 256.44 982.26 263.47 C 989.43 270.50 996.04 278.10 1002.07 286.13 C 1008.10 294.16 1013.56 302.62 1018.38 311.44 C 1023.20 320.25 1027.38 329.41 1030.85 338.84 C 1034.32 348.26 1037.07 357.95 1039.14 367.78 C 1041.21 377.62 1042.61 387.60 1043.19 397.62 C 1043.77 407.65 1043.55 417.73 1042.49 427.72 C 1041.44 437.71 1039.57 447.61 1037.05 457.34 C 1034.52 467.07 1031.35 476.62 1027.50 485.90 C 1023.64 495.17 1019.10 504.17 1014.02 512.83 C 1008.94 521.49 1003.31 529.80 997.04 537.71 C 990.77 545.62 983.84 553.13 979.07 561.87 C 974.30 570.61 971.69 580.58 971.67 590.52 C 971.64 600.45 974.21 610.36 975.90 620.32 C 977.58 630.27 978.38 640.28 978.70 650.31 C 979.02 660.35 978.85 670.42 978.15 680.44 C 977.44 690.47 976.19 700.44 974.53 710.35 C 972.87 720.27 970.80 730.11 968.33 739.85 C 965.86 749.59 963.00 759.24 959.73 768.74 C 956.46 778.24 952.79 787.61 948.79 796.82 C 944.79 806.04 940.45 815.11 935.80 824.01 C 931.14 832.92 926.17 841.65 920.83 850.16 C 915.49 858.67 909.79 866.95 903.82 875.03 C 897.85 883.11 891.60 890.99 885.07 898.63 C 878.54 906.26 871.73 913.67 864.62 920.77 C 857.52 927.88 850.12 934.69 842.49 941.22 C 834.85 947.76 826.98 954.02 818.91 960.01 C 810.84 966.00 802.56 971.70 794.08 977.09 C 785.60 982.49 776.92 987.56 768.07 992.32 C 759.22 997.08 750.20 1001.53 741.01 1005.59 C 731.83 1009.66 722.47 1013.34 713.01 1016.72 C 703.55 1020.10 693.98 1023.18 684.28 1025.83 C 674.59 1028.47 664.78 1030.69 654.90 1032.53 C 645.02 1034.37 635.07 1035.83 625.07 1036.81 C 615.07 1037.78 605.03 1038.26 594.97 1038.33 C 584.92 1038.41 574.85 1038.08 564.85 1037.14 C 554.86 1036.20 544.94 1034.65 534.91 1033.67 C 524.88 1032.70 514.74 1032.30 505.02 1034.25 C 495.31 1036.20 486.02 1040.50 476.63 1044.23 C 467.24 1047.96 457.74 1051.12 448.05 1053.71 C 438.36 1056.30 428.48 1058.33 418.49 1059.44 Z"/></clipPath>
+<linearGradient id="horizontal-blend"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="blend" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1"><rect width="1" height="1" fill="url(#horizontal-blend)"/></mask>
+<linearGradient id="purple-0" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#5d63f1"/>
+<stop offset="0.050000" stop-color="#7474f4"/>
+<stop offset="0.100000" stop-color="#817ef6"/>
+<stop offset="0.150000" stop-color="#8682f8"/>
+<stop offset="0.200000" stop-color="#8783f9"/>
+<stop offset="0.250000" stop-color="#8481f9"/>
+<stop offset="0.300000" stop-color="#7e7df9"/>
+<stop offset="0.350000" stop-color="#7879fa"/>
+<stop offset="0.400000" stop-color="#7274fa"/>
+<stop offset="0.450000" stop-color="#6c70fa"/>
+<stop offset="0.500000" stop-color="#676bfa"/>
+<stop offset="0.550000" stop-color="#6267fa"/>
+<stop offset="0.600000" stop-color="#5d64fa"/>
+<stop offset="0.650000" stop-color="#5961fa"/>
+<stop offset="0.700000" stop-color="#565dfa"/>
+<stop offset="0.750000" stop-color="#525bfa"/>
+<stop offset="0.800000" stop-color="#5058fa"/>
+<stop offset="0.850000" stop-color="#4d55fa"/>
+<stop offset="0.900000" stop-color="#4b53fa"/>
+<stop offset="0.950000" stop-color="#4b52fa"/>
+<stop offset="1.000000" stop-color="#4d52fb"/>
+</linearGradient>
+<linearGradient id="purple-1" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#6969f3"/>
+<stop offset="0.050000" stop-color="#7c79f6"/>
+<stop offset="0.100000" stop-color="#8581f8"/>
+<stop offset="0.150000" stop-color="#8884f9"/>
+<stop offset="0.200000" stop-color="#8784f9"/>
+<stop offset="0.250000" stop-color="#8381fa"/>
+<stop offset="0.300000" stop-color="#7d7dfa"/>
+<stop offset="0.350000" stop-color="#7678fa"/>
+<stop offset="0.400000" stop-color="#7073fa"/>
+<stop offset="0.450000" stop-color="#6a6efa"/>
+<stop offset="0.500000" stop-color="#646afa"/>
+<stop offset="0.550000" stop-color="#5f66fa"/>
+<stop offset="0.600000" stop-color="#5b62fa"/>
+<stop offset="0.650000" stop-color="#575ffa"/>
+<stop offset="0.700000" stop-color="#545cfa"/>
+<stop offset="0.750000" stop-color="#5159fa"/>
+<stop offset="0.800000" stop-color="#4e57fa"/>
+<stop offset="0.850000" stop-color="#4c54fa"/>
+<stop offset="0.900000" stop-color="#4a52fa"/>
+<stop offset="0.950000" stop-color="#4850fa"/>
+<stop offset="1.000000" stop-color="#4850fb"/>
+</linearGradient>
+<linearGradient id="purple-2" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#736ff5"/>
+<stop offset="0.050000" stop-color="#817df7"/>
+<stop offset="0.100000" stop-color="#8883f9"/>
+<stop offset="0.150000" stop-color="#8985f9"/>
+<stop offset="0.200000" stop-color="#8684fa"/>
+<stop offset="0.250000" stop-color="#8180fa"/>
+<stop offset="0.300000" stop-color="#7b7bfa"/>
+<stop offset="0.350000" stop-color="#7476fa"/>
+<stop offset="0.400000" stop-color="#6d71fa"/>
+<stop offset="0.450000" stop-color="#676cfa"/>
+<stop offset="0.500000" stop-color="#6268fb"/>
+<stop offset="0.550000" stop-color="#5d64fb"/>
+<stop offset="0.600000" stop-color="#5961fb"/>
+<stop offset="0.650000" stop-color="#565efa"/>
+<stop offset="0.700000" stop-color="#535bfa"/>
+<stop offset="0.750000" stop-color="#5058fa"/>
+<stop offset="0.800000" stop-color="#4d56fa"/>
+<stop offset="0.850000" stop-color="#4a53fa"/>
+<stop offset="0.900000" stop-color="#4851fa"/>
+<stop offset="0.950000" stop-color="#464ffa"/>
+<stop offset="1.000000" stop-color="#444dfb"/>
+</linearGradient>
+<linearGradient id="purple-3" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#7b75f7"/>
+<stop offset="0.050000" stop-color="#8680f8"/>
+<stop offset="0.100000" stop-color="#8a85f9"/>
+<stop offset="0.150000" stop-color="#8986fa"/>
+<stop offset="0.200000" stop-color="#8583fa"/>
+<stop offset="0.250000" stop-color="#7f7ffa"/>
+<stop offset="0.300000" stop-color="#7879fa"/>
+<stop offset="0.350000" stop-color="#7174fa"/>
+<stop offset="0.400000" stop-color="#6b6ffa"/>
+<stop offset="0.450000" stop-color="#656afb"/>
+<stop offset="0.500000" stop-color="#6066fb"/>
+<stop offset="0.550000" stop-color="#5b62fb"/>
+<stop offset="0.600000" stop-color="#575ffb"/>
+<stop offset="0.650000" stop-color="#545cfa"/>
+<stop offset="0.700000" stop-color="#515afa"/>
+<stop offset="0.750000" stop-color="#4f57fa"/>
+<stop offset="0.800000" stop-color="#4c54fa"/>
+<stop offset="0.850000" stop-color="#4952fa"/>
+<stop offset="0.900000" stop-color="#464ffa"/>
+<stop offset="0.950000" stop-color="#444dfa"/>
+<stop offset="1.000000" stop-color="#424cfb"/>
+</linearGradient>
+<linearGradient id="purple-4" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#817af8"/>
+<stop offset="0.050000" stop-color="#8983f9"/>
+<stop offset="0.100000" stop-color="#8a86fa"/>
+<stop offset="0.150000" stop-color="#8885fa"/>
+<stop offset="0.200000" stop-color="#8382fa"/>
+<stop offset="0.250000" stop-color="#7c7dfa"/>
+<stop offset="0.300000" stop-color="#7577fa"/>
+<stop offset="0.350000" stop-color="#6e72fa"/>
+<stop offset="0.400000" stop-color="#686cfa"/>
+<stop offset="0.450000" stop-color="#6268fb"/>
+<stop offset="0.500000" stop-color="#5e64fb"/>
+<stop offset="0.550000" stop-color="#5a61fb"/>
+<stop offset="0.600000" stop-color="#565efb"/>
+<stop offset="0.650000" stop-color="#535bfa"/>
+<stop offset="0.700000" stop-color="#5059fa"/>
+<stop offset="0.750000" stop-color="#4d56fa"/>
+<stop offset="0.800000" stop-color="#4a53fa"/>
+<stop offset="0.850000" stop-color="#4850fa"/>
+<stop offset="0.900000" stop-color="#454efa"/>
+<stop offset="0.950000" stop-color="#424cfa"/>
+<stop offset="1.000000" stop-color="#414bfb"/>
+</linearGradient>
+<linearGradient id="purple-5" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#867ef8"/>
+<stop offset="0.050000" stop-color="#8b85f9"/>
+<stop offset="0.100000" stop-color="#8a86fa"/>
+<stop offset="0.150000" stop-color="#8684fa"/>
+<stop offset="0.200000" stop-color="#8180fa"/>
+<stop offset="0.250000" stop-color="#7a7afa"/>
+<stop offset="0.300000" stop-color="#7375fa"/>
+<stop offset="0.350000" stop-color="#6c6ffa"/>
+<stop offset="0.400000" stop-color="#666afa"/>
+<stop offset="0.450000" stop-color="#6066fa"/>
+<stop offset="0.500000" stop-color="#5c62fa"/>
+<stop offset="0.550000" stop-color="#585ffb"/>
+<stop offset="0.600000" stop-color="#555dfa"/>
+<stop offset="0.650000" stop-color="#525afa"/>
+<stop offset="0.700000" stop-color="#4f57fa"/>
+<stop offset="0.750000" stop-color="#4c55fa"/>
+<stop offset="0.800000" stop-color="#4952fa"/>
+<stop offset="0.850000" stop-color="#464ffa"/>
+<stop offset="0.900000" stop-color="#444dfa"/>
+<stop offset="0.950000" stop-color="#424bfb"/>
+<stop offset="1.000000" stop-color="#414bfc"/>
+</linearGradient>
+<linearGradient id="purple-6" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#8982f9"/>
+<stop offset="0.050000" stop-color="#8b86fa"/>
+<stop offset="0.100000" stop-color="#8986fa"/>
+<stop offset="0.150000" stop-color="#8483fa"/>
+<stop offset="0.200000" stop-color="#7e7efa"/>
+<stop offset="0.250000" stop-color="#7778fa"/>
+<stop offset="0.300000" stop-color="#7072fa"/>
+<stop offset="0.350000" stop-color="#696dfa"/>
+<stop offset="0.400000" stop-color="#6368fa"/>
+<stop offset="0.450000" stop-color="#5e65fa"/>
+<stop offset="0.500000" stop-color="#5a61fa"/>
+<stop offset="0.550000" stop-color="#575efa"/>
+<stop offset="0.600000" stop-color="#545cfa"/>
+<stop offset="0.650000" stop-color="#5159fa"/>
+<stop offset="0.700000" stop-color="#4e57fa"/>
+<stop offset="0.750000" stop-color="#4b54fa"/>
+<stop offset="0.800000" stop-color="#4851fa"/>
+<stop offset="0.850000" stop-color="#464efa"/>
+<stop offset="0.900000" stop-color="#434cfa"/>
+<stop offset="0.950000" stop-color="#424bfb"/>
+<stop offset="1.000000" stop-color="#434cfc"/>
+</linearGradient>
+<linearGradient id="purple-7" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#8b85f9"/>
+<stop offset="0.050000" stop-color="#8b87fa"/>
+<stop offset="0.100000" stop-color="#8885fa"/>
+<stop offset="0.150000" stop-color="#8281fa"/>
+<stop offset="0.200000" stop-color="#7b7cfa"/>
+<stop offset="0.250000" stop-color="#7476fa"/>
+<stop offset="0.300000" stop-color="#6d70fa"/>
+<stop offset="0.350000" stop-color="#676bfa"/>
+<stop offset="0.400000" stop-color="#6267fa"/>
+<stop offset="0.450000" stop-color="#5d63fa"/>
+<stop offset="0.500000" stop-color="#5960fa"/>
+<stop offset="0.550000" stop-color="#565dfa"/>
+<stop offset="0.600000" stop-color="#535bfa"/>
+<stop offset="0.650000" stop-color="#5058fa"/>
+<stop offset="0.700000" stop-color="#4d56fa"/>
+<stop offset="0.750000" stop-color="#4a53fa"/>
+<stop offset="0.800000" stop-color="#4850fa"/>
+<stop offset="0.850000" stop-color="#454efa"/>
+<stop offset="0.900000" stop-color="#444cfa"/>
+<stop offset="0.950000" stop-color="#434cfb"/>
+<stop offset="1.000000" stop-color="#464ffd"/>
+</linearGradient>
+<linearGradient id="purple-8" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#8c87fa"/>
+<stop offset="0.050000" stop-color="#8b87fa"/>
+<stop offset="0.100000" stop-color="#8684fa"/>
+<stop offset="0.150000" stop-color="#807ffa"/>
+<stop offset="0.200000" stop-color="#797afa"/>
+<stop offset="0.250000" stop-color="#7274fa"/>
+<stop offset="0.300000" stop-color="#6b6ffa"/>
+<stop offset="0.350000" stop-color="#656afa"/>
+<stop offset="0.400000" stop-color="#6066fa"/>
+<stop offset="0.450000" stop-color="#5c62fa"/>
+<stop offset="0.500000" stop-color="#585ffa"/>
+<stop offset="0.550000" stop-color="#555dfa"/>
+<stop offset="0.600000" stop-color="#525afa"/>
+<stop offset="0.650000" stop-color="#4f58fa"/>
+<stop offset="0.700000" stop-color="#4d55fa"/>
+<stop offset="0.750000" stop-color="#4a52fa"/>
+<stop offset="0.800000" stop-color="#4750fa"/>
+<stop offset="0.850000" stop-color="#464efa"/>
+<stop offset="0.900000" stop-color="#454dfa"/>
+<stop offset="0.950000" stop-color="#464ffb"/>
+<stop offset="1.000000" stop-color="#4a54fd"/>
+</linearGradient>
+<linearGradient id="purple-9" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#8d88fa"/>
+<stop offset="0.050000" stop-color="#8986fa"/>
+<stop offset="0.100000" stop-color="#8482fa"/>
+<stop offset="0.150000" stop-color="#7d7dfa"/>
+<stop offset="0.200000" stop-color="#7678fa"/>
+<stop offset="0.250000" stop-color="#7072fa"/>
+<stop offset="0.300000" stop-color="#6a6dfa"/>
+<stop offset="0.350000" stop-color="#6469fa"/>
+<stop offset="0.400000" stop-color="#5f65fa"/>
+<stop offset="0.450000" stop-color="#5b62fa"/>
+<stop offset="0.500000" stop-color="#585ffa"/>
+<stop offset="0.550000" stop-color="#555cfa"/>
+<stop offset="0.600000" stop-color="#525afa"/>
+<stop offset="0.650000" stop-color="#4f57fa"/>
+<stop offset="0.700000" stop-color="#4c55fa"/>
+<stop offset="0.750000" stop-color="#4a52fa"/>
+<stop offset="0.800000" stop-color="#4850fa"/>
+<stop offset="0.850000" stop-color="#474ffa"/>
+<stop offset="0.900000" stop-color="#474ffb"/>
+<stop offset="0.950000" stop-color="#4953fc"/>
+<stop offset="1.000000" stop-color="#505afe"/>
+</linearGradient>
+<linearGradient id="purple-10" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#8d88fa"/>
+<stop offset="0.050000" stop-color="#8885fa"/>
+<stop offset="0.100000" stop-color="#8281fa"/>
+<stop offset="0.150000" stop-color="#7b7bfa"/>
+<stop offset="0.200000" stop-color="#7476fa"/>
+<stop offset="0.250000" stop-color="#6e71fa"/>
+<stop offset="0.300000" stop-color="#696dfa"/>
+<stop offset="0.350000" stop-color="#6469fa"/>
+<stop offset="0.400000" stop-color="#5f65fa"/>
+<stop offset="0.450000" stop-color="#5b62fa"/>
+<stop offset="0.500000" stop-color="#585ffa"/>
+<stop offset="0.550000" stop-color="#545cfa"/>
+<stop offset="0.600000" stop-color="#515afa"/>
+<stop offset="0.650000" stop-color="#4f57fa"/>
+<stop offset="0.700000" stop-color="#4c54fa"/>
+<stop offset="0.750000" stop-color="#4a52fa"/>
+<stop offset="0.800000" stop-color="#4950fa"/>
+<stop offset="0.850000" stop-color="#4850fb"/>
+<stop offset="0.900000" stop-color="#4a52fb"/>
+<stop offset="0.950000" stop-color="#4f58fc"/>
+<stop offset="1.000000" stop-color="#5763fe"/>
+</linearGradient>
+<linearGradient id="purple-11" gradientUnits="userSpaceOnUse" x1="0" y1="197.00" x2="0" y2="1065.00">
+<stop offset="0.000000" stop-color="#8e87fb"/>
+<stop offset="0.050000" stop-color="#8683fb"/>
+<stop offset="0.100000" stop-color="#7f7ffa"/>
+<stop offset="0.150000" stop-color="#797afa"/>
+<stop offset="0.200000" stop-color="#7375fa"/>
+<stop offset="0.250000" stop-color="#6e71fa"/>
+<stop offset="0.300000" stop-color="#696dfa"/>
+<stop offset="0.350000" stop-color="#6469fa"/>
+<stop offset="0.400000" stop-color="#6066fa"/>
+<stop offset="0.450000" stop-color="#5c63fa"/>
+<stop offset="0.500000" stop-color="#5860fa"/>
+<stop offset="0.550000" stop-color="#555dfa"/>
+<stop offset="0.600000" stop-color="#515afa"/>
+<stop offset="0.650000" stop-color="#4e57fa"/>
+<stop offset="0.700000" stop-color="#4c54fa"/>
+<stop offset="0.750000" stop-color="#4b52fa"/>
+<stop offset="0.800000" stop-color="#4a52fb"/>
+<stop offset="0.850000" stop-color="#4b53fb"/>
+<stop offset="0.900000" stop-color="#4f57fc"/>
+<stop offset="0.950000" stop-color="#5560fd"/>
+<stop offset="1.000000" stop-color="#606eff"/>
+</linearGradient>
+</defs>
+<g id="purple-body" clip-path="url(#silhouette)">
+<rect width="1254" height="1254" fill="url(#purple-0)"/>
+<rect x="272.7273" width="981.2727" height="1254" fill="url(#purple-1)"/>
+<rect x="195.0000" width="77.7273" height="1254" fill="url(#purple-1)" mask="url(#blend)"/>
+<rect x="350.4545" width="903.5455" height="1254" fill="url(#purple-2)"/>
+<rect x="272.7273" width="77.7273" height="1254" fill="url(#purple-2)" mask="url(#blend)"/>
+<rect x="428.1818" width="825.8182" height="1254" fill="url(#purple-3)"/>
+<rect x="350.4545" width="77.7273" height="1254" fill="url(#purple-3)" mask="url(#blend)"/>
+<rect x="505.9091" width="748.0909" height="1254" fill="url(#purple-4)"/>
+<rect x="428.1818" width="77.7273" height="1254" fill="url(#purple-4)" mask="url(#blend)"/>
+<rect x="583.6364" width="670.3636" height="1254" fill="url(#purple-5)"/>
+<rect x="505.9091" width="77.7273" height="1254" fill="url(#purple-5)" mask="url(#blend)"/>
+<rect x="661.3636" width="592.6364" height="1254" fill="url(#purple-6)"/>
+<rect x="583.6364" width="77.7273" height="1254" fill="url(#purple-6)" mask="url(#blend)"/>
+<rect x="739.0909" width="514.9091" height="1254" fill="url(#purple-7)"/>
+<rect x="661.3636" width="77.7273" height="1254" fill="url(#purple-7)" mask="url(#blend)"/>
+<rect x="816.8182" width="437.1818" height="1254" fill="url(#purple-8)"/>
+<rect x="739.0909" width="77.7273" height="1254" fill="url(#purple-8)" mask="url(#blend)"/>
+<rect x="894.5455" width="359.4545" height="1254" fill="url(#purple-9)"/>
+<rect x="816.8182" width="77.7273" height="1254" fill="url(#purple-9)" mask="url(#blend)"/>
+<rect x="972.2727" width="281.7273" height="1254" fill="url(#purple-10)"/>
+<rect x="894.5455" width="77.7273" height="1254" fill="url(#purple-10)" mask="url(#blend)"/>
+<rect x="1050.0000" width="204.0000" height="1254" fill="url(#purple-11)"/>
+<rect x="972.2727" width="77.7273" height="1254" fill="url(#purple-11)" mask="url(#blend)"/>
+</g>
+<g id="terminal-symbol" fill="#fdfdfd">
+<path id="chevron" d="M 528.82 641.66 C 525.47 637.99 522.08 634.37 518.72 630.71 C 515.36 627.06 512.01 623.38 508.67 619.69 C 505.34 616.00 502.01 612.30 498.66 608.63 C 495.30 604.96 491.91 601.32 488.54 597.67 C 485.17 594.02 481.81 590.35 478.46 586.68 C 475.11 583.00 471.77 579.32 468.42 575.64 C 465.07 571.97 461.71 568.30 458.35 564.64 C 454.98 560.99 451.60 557.34 448.26 553.66 C 444.92 549.98 441.61 546.26 438.22 542.63 C 434.82 538.99 431.34 535.44 428.21 531.58 C 425.09 527.71 422.33 523.55 420.26 519.06 C 418.19 514.57 416.81 509.76 416.18 504.83 C 415.54 499.91 415.66 494.87 416.53 489.99 C 417.39 485.10 419.01 480.37 421.26 475.95 C 423.51 471.53 426.40 467.42 429.88 463.89 C 433.36 460.36 437.44 457.42 441.82 455.11 C 446.20 452.80 450.89 451.13 455.75 450.16 C 460.61 449.18 465.65 448.90 470.57 449.43 C 475.50 449.95 480.32 451.30 484.87 453.27 C 489.41 455.25 493.69 457.87 497.45 461.08 C 501.21 464.29 504.45 468.10 507.72 471.86 C 511.00 475.62 514.30 479.33 517.56 483.08 C 520.82 486.83 524.04 490.62 527.27 494.39 C 530.51 498.17 533.76 501.94 536.99 505.72 C 540.22 509.50 543.43 513.29 546.66 517.07 C 549.89 520.85 553.14 524.62 556.38 528.39 C 559.62 532.16 562.86 535.93 566.07 539.72 C 569.29 543.51 572.48 547.32 575.71 551.11 C 578.94 554.89 582.21 558.64 585.44 562.42 C 588.66 566.20 591.86 570.01 595.07 573.81 C 598.28 577.60 601.51 581.38 604.73 585.16 C 607.96 588.94 611.18 592.73 614.41 596.51 C 617.64 600.29 620.88 604.06 623.92 607.99 C 626.96 611.92 629.80 616.02 631.89 620.49 C 633.98 624.97 635.32 629.82 635.99 634.74 C 636.67 639.66 636.69 644.65 636.02 649.56 C 635.35 654.47 634.00 659.30 631.91 663.78 C 629.83 668.26 627.02 672.40 623.91 676.29 C 620.80 680.17 617.40 683.79 614.05 687.47 C 610.70 691.15 607.41 694.88 604.13 698.62 C 600.85 702.35 597.58 706.09 594.29 709.82 C 591.00 713.55 587.70 717.27 584.40 720.99 C 581.11 724.72 577.82 728.45 574.54 732.18 C 571.25 735.91 567.97 739.65 564.69 743.39 C 561.41 747.12 558.13 750.86 554.86 754.61 C 551.60 758.36 548.35 762.12 545.09 765.88 C 541.83 769.64 538.57 773.39 535.28 777.12 C 531.99 780.84 528.67 784.55 525.39 788.28 C 522.10 792.02 518.86 795.79 515.58 799.53 C 512.31 803.27 509.01 806.98 505.76 810.75 C 502.51 814.52 499.31 818.35 495.76 821.82 C 492.22 825.29 488.32 828.41 484.00 830.84 C 479.69 833.27 474.96 835.02 470.08 835.84 C 465.19 836.66 460.15 836.55 455.28 835.67 C 450.41 834.79 445.71 833.15 441.37 830.75 C 437.04 828.36 433.07 825.21 429.74 821.55 C 426.40 817.88 423.69 813.69 421.62 809.19 C 419.55 804.69 418.13 799.88 417.47 794.97 C 416.81 790.06 416.91 785.04 417.68 780.13 C 418.45 775.22 419.89 770.40 422.05 765.96 C 424.21 761.52 427.10 757.46 430.22 753.59 C 433.34 749.72 436.70 746.05 440.01 742.34 C 443.31 738.62 446.56 734.85 449.84 731.11 C 453.12 727.38 456.43 723.67 459.73 719.95 C 463.02 716.22 466.29 712.48 469.59 708.75 C 472.89 705.03 476.21 701.33 479.50 697.60 C 482.79 693.87 486.05 690.12 489.34 686.39 C 492.62 682.65 495.93 678.94 499.22 675.21 C 502.51 671.48 505.78 667.74 509.06 664.00 C 512.34 660.26 515.62 656.52 518.92 652.80 C 522.22 649.08 525.53 645.39 528.82 641.66 Z"/>
+<ellipse id="dot" cx="756.152" cy="648.539" rx="73.854" ry="75.892" transform="rotate(9.683 756.152 648.539)"/>
+</g>
+</svg>

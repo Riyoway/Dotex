@@ -4,6 +4,12 @@
 .transcript-user{justify-self:end;display:grid;justify-items:end;gap:6px;max-width:min(72%,38rem);min-width:0}
 .transcript-bubble{background:#173d71;border-radius:22px;padding:11px 16px;color:#f1f5ff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.55}
 .transcript-meta,.transcript-actions{color:#a5a5a8;font-size:.79rem;font-weight:480}
+.transcript-accepted{justify-self:start;display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;min-width:0;max-width:100%;color:#c4c4c7;font-size:.852rem;line-height:1.45}
+.transcript-accepted svg{width:14px;height:14px;flex:none;color:#91bbef}
+.transcript-accepted time{display:inline-flex;align-items:center;gap:7px;color:#a5a5a8;font-size:.77rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.transcript-accepted time::before{content:'';width:3px;height:3px;border-radius:50%;background:currentColor}
+.transcript-accepted + .transcript-reply{margin-block-start:calc(16px - clamp(24px,5vh,46px))}
+.transcript-reply{margin-block-start:-12px}
 .transcript-reply{min-width:0;display:grid;gap:12px}
 .transcript-meta{display:flex;align-items:center;gap:5px}
 .transcript-rich{font-size:.91rem;line-height:1.61;min-width:0;overflow-wrap:anywhere}
@@ -25,7 +31,7 @@
 .transcript-copy{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;color:#a5a5a8}
 .transcript-copy:hover{color:#eee;background:#292929}
 .transcript-copy svg{width:13px;height:13px}
-@media(max-width:37rem){.transcript-user{max-width:87%}.transcript-turn{gap:22px}.transcript-date{margin-bottom:-8px}}
+@media(max-width:37rem){.transcript-user{max-width:87%}.transcript-turn{gap:22px}.transcript-accepted + .transcript-reply{margin-block-start:-6px}.transcript-date{margin-bottom:-8px}}
 .log-compose{position:relative}
 .transcript-latest{position:absolute;z-index:4;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);display:grid;place-items:center;width:32px;height:32px;border:1px solid #3a3a3a;border-radius:50%;background:#1c1c1c;color:#eee;box-shadow:0 2px 8px #0004}
 .transcript-latest:hover{background:#2d2d2d}

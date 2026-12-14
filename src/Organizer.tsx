@@ -1,7 +1,7 @@
 import { useContext, useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { ContextMenu as Context, DropdownMenu as Drop } from 'radix-ui'
+import { ContextMenu as Context, DropdownMenu as Drop, Select } from 'radix-ui'
 import {
-  ChevronDown, ChevronUp, Ellipsis, Folder, FolderInput, FolderOpen, FolderPlus,
+  Check, ChevronDown, ChevronUp, Ellipsis, Folder, FolderInput, FolderOpen, FolderPlus,
   Pencil, Pin, PinOff, Plus, SquarePen, X
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { Input } from '@/components/ui/input'
 import { ChatRow } from './ChatRow'
 import { SidebarCreate, SidebarQuery } from './WorkDesk'
+import { SidebarSection, useSidebarSections } from './SidebarSection'
 import { canPlace, groupOf, homeOf, keyOf, planMove, rowsFor,
   type DirectoryChange, type Project, type Row, type Target, type Thread } from './organization'
 import './organizer.css'
@@ -107,6 +108,7 @@ function OrganizeDialog({ editor, projects, save, dismiss }: {
   const lock = useRef(false)
   const input = useRef<HTMLInputElement>(null)
   const id = useId()
+  const destinationLabel = id + '-destination'
   const dialogTitle = moving ? 'Move chat' : renaming ? 'Rename project' : chat ? 'New chat' : 'New project'
   const valid = moving ? groupOf(editor.row) !== project : title.trim().length > 0 && title.trim().length <= 100 && (!renaming || title.trim() !== initial)
   return <Dialog open onOpenChange={open => { if (!open && !lock.current) dismiss() }}>
@@ -136,13 +138,26 @@ function OrganizeDialog({ editor, projects, save, dismiss }: {
           <Input id={id} ref={input} autoComplete="off" placeholder={chat ? 'Untitled chat' : 'Name your project'}
             maxLength={100} required readOnly={saving} value={title} onChange={e => {setTitle(e.target.value);setError('')}}/>
         </div>}
-        {(moving || (chat && projects.length > 0)) && <label className="org-destination">
-          {moving ? 'Move to' : 'Location'}
-          <span><select disabled={saving} value={project} onChange={e => setProject(e.target.value)}>
-            <option value="chats">Chats (no project)</option>
-            {projects.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-          </select><ChevronDown aria-hidden/></span>
-        </label>}
+        {(moving || (chat && projects.length > 0)) && <div className="org-destination">
+          <label id={destinationLabel} htmlFor={destinationLabel + '-trigger'}>{moving ? 'Move to' : 'Location'}</label>
+          <Select.Root disabled={saving} value={project} onValueChange={setProject}>
+            <Select.Trigger id={destinationLabel + '-trigger'} aria-labelledby={destinationLabel} className="org-select-trigger">
+              <Select.Value/><Select.Icon asChild><ChevronDown aria-hidden/></Select.Icon>
+            </Select.Trigger>
+            <Select.Portal>
+              <Select.Content className="org-select-menu" position="popper" align="start" sideOffset={5} collisionPadding={10}>
+                <Select.Viewport>
+                  {[{id:'chats',title:'Chats (no project)'},...projects].map(option =>
+                    <Select.Item className="org-select-option" key={option.id} value={option.id}>
+                      <Select.ItemText>{option.title}</Select.ItemText>
+                      <Select.ItemIndicator asChild><Check aria-hidden/></Select.ItemIndicator>
+                    </Select.Item>
+                  )}
+                </Select.Viewport>
+              </Select.Content>
+            </Select.Portal>
+          </Select.Root>
+        </div>}
         {error && <p role="alert" className="chat-row-error">{error}</p>}
         <div className="chat-row-actions">
           <Button type="button" variant="ghost" size="sm" disabled={saving} onClick={dismiss}>Cancel</Button>
@@ -156,6 +171,7 @@ function OrganizeDialog({ editor, projects, save, dismiss }: {
 export function Organizer({ projects, threads, selected, ready, rename, remove, onChange }: Props) {
   const query = useContext(SidebarQuery)
   const creation = useContext(SidebarCreate)
+  const sidebar = useSidebarSections()
   const [editor,setEditor] = useState<Editor|null>(null)
   const [hidden,setHidden] = useState<Set<string>>(() => new Set())
   const [drag,setDrag] = useState('')
@@ -206,6 +222,7 @@ export function Organizer({ projects, threads, selected, ready, rename, remove, 
       onChange({patches})
     }
     reveal(target.group)
+    if (target.group !== 'pinned') sidebar.reveal(target.group === 'chats' ? 'chats' : 'projects')
   }
   function relocate(row:Row,target:Target) {
     void run(() => persist(row,target)).catch(cause => setError(feedback(cause)))
@@ -219,6 +236,7 @@ export function Organizer({ projects, threads, selected, ready, rename, remove, 
         const result = await write('chat-threads','POST',{id:editor.id,title,project_id})
         if (result.thread?.id !== editor.id) throw Error('Couldn’t confirm the new chat. Try again.')
         if (project_id) reveal(project_id)
+        sidebar.reveal(project_id ? 'projects' : 'chats')
         onChange({thread:result.thread})
         return
       }
@@ -228,6 +246,7 @@ export function Organizer({ projects, threads, selected, ready, rename, remove, 
         : await write('projects','POST',{id,title})
       if (result.project?.id !== id) throw Error('Couldn’t confirm the project. Try again.')
       onChange({project:result.project})
+      if (editor.kind === 'project') sidebar.reveal('projects')
     })
   }
 
@@ -344,18 +363,20 @@ export function Organizer({ projects, threads, selected, ready, rename, remove, 
       const items = group(id).filter(visible)
       if (query && !items.length) return null
       return <section key={id} className="org-section" aria-label={label}>
-        <div className="org-heading" {...dropZone('section:'+id,id)}>
-          <h2>{label}</h2>
-          {id === 'projects' && <button type="button" className="org-icon" aria-label="New project" title="New project" onClick={() => add('project')}><FolderPlus/></button>}
-          {id === 'chats' && <button type="button" className="org-icon" aria-label="Create a chat" title="New chat" onClick={() => add('thread')}><Plus/></button>}
-          {id === 'pinned' && <Pin aria-hidden/>}
-        </div>
-        {items.map(renderRow)}
-        {!items.length && id !== 'pinned' && <button type="button" className="org-empty"
-          {...dropZone('empty:'+id,id)}
-          onClick={() => add(id === 'projects' ? 'project' : 'thread')}>
-          {id === 'projects' ? 'Create a project' : 'Start a chat'}
-        </button>}
+        {id === 'pinned' ? <>
+          <div className="org-heading" {...dropZone('section:'+id,id)}><h2>{label}</h2><Pin aria-hidden/></div>
+          {items.map(renderRow)}
+        </> : <SidebarSection section={id} title={label} headingProps={{...dropZone('section:'+id,id)}}
+          actions={id === 'projects'
+            ? <button type="button" className="org-icon" aria-label="New project" title="New project" onClick={() => add('project')}><FolderPlus/></button>
+            : <button type="button" className="org-icon" aria-label="Create a chat" title="New chat" onClick={() => add('thread')}><Plus/></button>}>
+          {items.map(renderRow)}
+          {!items.length && <button type="button" className="org-empty"
+            {...dropZone('empty:'+id,id)}
+            onClick={() => add(id === 'projects' ? 'project' : 'thread')}>
+            {id === 'projects' ? 'Create a project' : 'Start a chat'}
+          </button>}
+        </SidebarSection>}
       </section>
     })}
     {query && !rows.some(visible) && <p className="desk-missing">No matching chats or projects</p>}
