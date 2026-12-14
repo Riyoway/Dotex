@@ -2,6 +2,16 @@
 
 A private web workspace for chatting with an agent, organizing requests, and reading the results in one place. Dotex keeps projects and chats separate; each chat has its own history and context note. Pin or drag chats and projects, and use the work log to record progress with the actual answer and source links.
 
+## Set up with your Dot
+
+Paste this into your Dot chat:
+
+```text
+Set up Dotex (https://github.com/Riyoway/Dotex) on my connected computer using the README and runner guide. Use this Dot, not a separate Work/Codex task. Keep it local and private, and keep the runner token out of chat and source control. Send one test request from Dotex and reply to it in the same Dotex chat. After that, put the findings and links for my tasks in Dotex and send me only the result link here. If this Dot can’t reach my computer, tell me what access is missing.
+```
+
+Your Dot needs shell access to the computer running Dotex. This does not import existing conversations or enable automatic replies by itself.
+
 ## Run locally
 
 Install Node.js 24 or later, then run from the repository root:
