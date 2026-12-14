@@ -1,5 +1,7 @@
 # Dotex
 
+<img src="./public/dotex-icon-192.png" alt="Dotex icon" width="88" height="88">
+
 A private web workspace for chatting with an agent, organizing requests, and reading the results in one place. Dotex keeps projects and chats separate; each chat has its own history and context note. Pin or drag chats and projects, collapse sidebar sections independently, and review milestones and results in the read-only work log.
 
 ## Set up with your Dot
@@ -29,6 +31,8 @@ In a browser that supports installation, you can install Dotex from the browser�
 ## Give an agent access
 
 Dotex is a workspace and queue, not a model or a ChatGPT account integration. It does not read or sync existing ChatGPT conversations. Model and effort selections are passed to your runner, not used to switch the chat model. Configure your runner to honor non-default selections or ask before proceeding with a different model or effort. Dotex cannot verify which model an external agent uses. No agent is running until you connect one.
+
+New chats inherit the last model and effort you selected in that browser, including Default. If you haven’t chosen anything in that browser, Dotex starts with your latest sent request’s selection. Existing chats retain the setting from their own last request.
 
 Generate a runner token, then set `DOTEX_RUNNER_TOKEN` to the same value in the server and agent shells. Keep it out of browser code and source control. An unset token disables the runner API.
 

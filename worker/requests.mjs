@@ -225,7 +225,10 @@ export async function requests(request, env) {
       const root=thread?await db.prepare('SELECT thread_context FROM web_requests WHERE owner_id=? AND id=? AND COALESCE(thread_id,id)=id').bind(user,thread).first():null
       if(thread&&!root)return error('not_found',404)
       const results=thread?(await db.prepare('SELECT '+browserFields+' FROM web_requests WHERE owner_id=? AND COALESCE(thread_id,id)=? AND is_blank_thread=0 ORDER BY created_at DESC,id DESC LIMIT 35').bind(user,thread).all()).results:[]
-      return json({threads:threads.map(present),projects:await projectsFor(db,user),requests:results,context:root?.thread_context??''})
+      // Send only the latest owner's model/effort pair, never another chat's content.
+      const lastSent=await db.prepare('SELECT requested_model,requested_effort FROM web_requests WHERE owner_id=? AND is_blank_thread=0 ORDER BY created_at DESC,id DESC LIMIT 1').bind(user).first()
+      return json({threads:threads.map(present),projects:await projectsFor(db,user),requests:results,
+        context:root?.thread_context??'',last_sent_preference:lastSent??null})
     }
     if (request.method !== 'POST') return error('method',405)
     if (request.headers.get('origin') !== origin) return error('origin',403)

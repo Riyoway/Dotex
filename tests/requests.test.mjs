@@ -272,3 +272,25 @@ test('Work log accepts only private service writes; older snapshots cannot undo 
   assert.equal(result.entries.length,1)
   assert.equal(result.entries[0].status,'done')
 })
+
+test('New chats can bootstrap from the owner’s last sent model without reading other chats',async()=>{
+  const db=database()
+  const get=async(user,path='/api/requests')=>await (await call(db,path,{user})).json()
+  const send=async(user,data)=>(await call(db,'/api/requests',{user,origin:base,body:data})).status
+  const astra={requested_model:'gpt-6.3-astra',requested_effort:'persistent'}
+  const sol={requested_model:'gpt-6.2-sol',requested_effort:'high'}
+  assert.equal((await get('alice')).last_sent_preference,null)
+  assert.equal(await send('alice',{...request,...astra}),201)
+  assert.equal(await send('bob',{...request,...sol,id:'a2345678-9abc-4def-8567-123456789abc'}),201)
+  const empty=await get('alice')
+  assert.deepEqual(empty.requests,[])
+  assert.deepEqual(empty.last_sent_preference,astra)
+  assert.deepEqual((await get('bob')).last_sent_preference,sol)
+  assert.equal((await get('carol')).last_sent_preference,null)
+  const id='f2345678-9abc-4def-8567-123456789abc'
+  await new Promise(resolve=>setTimeout(resolve,4))
+  assert.equal(await send('alice',{...request,id}),201)
+  const existing=await get('alice','/api/requests?thread='+request.id)
+  assert.deepEqual(existing.last_sent_preference,{requested_model:null,requested_effort:null})
+  assert.equal(existing.requests[0].requested_effort,'persistent')
+})

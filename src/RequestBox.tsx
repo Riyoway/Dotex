@@ -10,18 +10,15 @@ import { Textarea } from '@/components/ui/textarea'
 import './request-box.css'
 import { Transcript } from './Transcript'
 
-const models = {'gpt-6.2-sol':'Sol 6.2','gpt-6.3-astra':'Astra 6.3'} as const
-type Model=keyof typeof models
-const effortLabels={low:'Low',medium:'Medium',high:'High',xhigh:'Extra High',max:'Max',ultra:'Ultra',persistent:'Persistent'} as const
-type Effort=keyof typeof effortLabels
+import { automatic, composerPreference, effortLabels, models, parsePreference, preferenceKey, readPreference,
+  type Effort, type Model, type Preference } from './model-preference'
+
 const levels=Object.keys(effortLabels) as Effort[]
-type Preference={requested_model:Model|null;requested_effort:Effort|null}
-const automatic:Preference={requested_model:null,requested_effort:null}
 const labels={queued:'Sent · Waiting for Dot',running:'In progress',waiting:'Needs review',done:'Done',failed:'Failed'} as const
 type Entry=Preference & {id:string;title:string;body:string;status:keyof typeof labels;receipt:string|null;created_at:string;updated_at:string;started_at?:string|null;thread_id:string}
 type Attempt=Preference & {id:string;title:string;body:string;thread_id?:string}
 type Connection='loading'|'ready'|'login'|'unavailable'
-type InboxState={ projects:Project[]; onChange:(change:DirectoryChange)=>void; rows:Entry[]; threads:Thread[]; thread:string|null; connection:Connection; refreshing:boolean; busy:boolean; refresh:()=>Promise<void>; send:(body:string,preference:Preference)=>Promise<boolean>; sendError:string; rename:(id:string,title:string)=>Promise<void>; remove:(id:string)=>Promise<void>; context:string; saveContext:(id:string,value:string)=>Promise<void> }
+type InboxState={ lastSentPreference:Preference|null; projects:Project[]; onChange:(change:DirectoryChange)=>void; rows:Entry[]; threads:Thread[]; thread:string|null; connection:Connection; refreshing:boolean; busy:boolean; refresh:()=>Promise<void>; send:(body:string,preference:Preference)=>Promise<boolean>; sendError:string; rename:(id:string,title:string)=>Promise<void>; remove:(id:string)=>Promise<void>; context:string; saveContext:(id:string,value:string)=>Promise<void> }
 const InboxContext=createContext<InboxState|null>(null)
 const requestURL='/api/requests'
 const chatRoute=(id:string) => '#requests/'+id
@@ -40,6 +37,7 @@ export function RequestsProvider({children}:{children:ReactNode}) {
   const [projects,setProjects]=useState<Project[]>([])
   const [thread,setThread]=useState(activeThread)
   const [snapshot,setSnapshot]=useState<{thread:string|null;rows:Entry[];context:string}>({thread:null,rows:[],context:''})
+  const [lastSentPreference,setLastSentPreference]=useState<Preference|null>(null)
   const [busy,setBusy]=useState(false)
   const [refreshing,setRefreshing]=useState(false)
   const [sendError,setSendError]=useState('')
@@ -55,6 +53,7 @@ export function RequestsProvider({children}:{children:ReactNode}) {
       if(!Array.isArray(data.requests)||!Array.isArray(data.threads))throw new Error('network')
       if(revision===operation.current.revision){
         setProjects(data.projects ?? [])
+        setLastSentPreference(parsePreference(data.last_sent_preference))
         setThreads(data.threads);setSnapshot({thread:selected,rows:data.requests,context:typeof data.context==='string'?data.context:''});setConnection('ready')
       }
     }catch(e){
@@ -96,6 +95,7 @@ export function RequestsProvider({children}:{children:ReactNode}) {
       const data=await responseData(await fetch(requestURL,{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(attempt.current)}))
       if(!data.request?.id)throw Error('network')
       const row=data.request as Entry
+      setLastSentPreference(parsePreference(row))
       operation.current.revision++
       setSnapshot(before=>({thread:row.thread_id,context:before.thread===row.thread_id?before.context:'',rows:[row,...(before.thread===row.thread_id?before.rows.filter(x=>x.id!==row.id):[])].slice(0,35)}))
       if(!oldThread)setThreads(before=>[{id:row.thread_id,title:row.title,updated_at:row.updated_at,pinned:false,position:null,project_id:null},...before.filter(x=>x.id!==row.thread_id)])
@@ -157,7 +157,7 @@ export function RequestsProvider({children}:{children:ReactNode}) {
     }
     void refresh()
   }
-  return <InboxContext.Provider value={{projects,onChange,rows:snapshot.thread===thread?snapshot.rows:[],context:snapshot.thread===thread?snapshot.context:'',threads,thread,connection,refreshing,busy,refresh,send,sendError,rename,remove,saveContext}}>{children}</InboxContext.Provider>
+  return <InboxContext.Provider value={{projects,onChange,lastSentPreference,rows:snapshot.thread===thread?snapshot.rows:[],context:snapshot.thread===thread?snapshot.context:'',threads,thread,connection,refreshing,busy,refresh,send,sendError,rename,remove,saveContext}}>{children}</InboxContext.Provider>
 }
 export function ChatLinks(){
   const {threads,projects,thread,connection,busy,rename,remove,onChange}=useInbox()
@@ -259,15 +259,20 @@ function ModelPicker({pref, change}:{pref:Preference;change:(v:Preference)=>void
 }
 
 export function RequestComposer({active}:{active:boolean}){
-  const {rows,connection,thread,busy,send,sendError}=useInbox()
+  const {rows,connection,thread,busy,send,sendError,lastSentPreference}=useInbox()
   const [drafts,setDrafts]=useState<Record<string,string>>({})
   const [prefs,setPrefs]=useState<Record<string,Preference>>({})
+  const [lastChoice,setLastChoice]=useState<Preference|null>(() => {
+    try { return readPreference(window.localStorage) } catch { return null }
+  })
   const key=thread??'new'
   const draft=drafts[key]??''
-  const latest=rows[0]
-  const pref=prefs[key]??(latest?.requested_model&&latest.requested_effort ?
-    {requested_model:latest.requested_model,requested_effort:latest.requested_effort} : automatic)
-  function setPreference(preference:Preference){setPrefs(previous=>({...previous,[key]:preference}))}
+  const pref=composerPreference(prefs[key],rows[0],lastChoice,lastSentPreference)
+  function setPreference(preference:Preference){
+    setPrefs(previous=>({...previous,[key]:preference}))
+    setLastChoice(preference)
+    try { window.localStorage.setItem(preferenceKey,JSON.stringify(preference)) } catch { /* use the current session */ }
+  }
   function setDraft(value:string){setDrafts(before=>({...before,[key]:value}))}
   const [notice,setNotice]=useState('')
   const box=useRef<HTMLTextAreaElement>(null)
@@ -294,13 +299,13 @@ export function RequestComposer({active}:{active:boolean}){
       <div className="request-composer-tools">
         <span className="request-keyguide">Shift + Enter for a new line</span>
         <div>
-          <ModelPicker pref={pref} change={setPreference}/>
+          <ModelPicker key={key} pref={pref} change={setPreference}/>
           <Button type="submit" size="icon-sm" className="request-send" aria-label={busy?'Sending':'Send message'} title="Send message" disabled={!canSend}><ArrowUp aria-hidden/></Button>
         </div>
       </div>
     </form>
     <div className="request-composer-foot"><span>Replies arrive when your connected runner processes the queue.</span></div>
-    {pref.requested_model&&<p className="request-pref-note">The runner should ask before using a different model or effort.</p>}
+    {pref.requested_model&&<p className="request-pref-note">Your selection carries over to new chats. The runner should ask before using another model or effort.</p>}
     {notice&&<p className="request-notice" role="status">{notice}</p>}
     {sendError&&<p className="request-send-error" role="alert"><CircleAlert aria-hidden/>{sendError}</p>}
   </section>
