@@ -1,0 +1,38 @@
+/* Track styling adapted from yogupro/open-motion, MIT (see /open-motion-license.txt). */
+@property --effort-reveal { syntax:"<percentage>";initial-value:0%;inherits:false }
+.effort-control{height:28px;position:relative;touch-action:none;cursor:pointer;--slider-pos:13px}
+.effort-control[data-held=true],.effort-control[data-held=true] *{cursor:grabbing}
+.effort-control:has(input:focus-visible){outline:2px solid var(--picker-blue,#8abaff);outline-offset:3px;border-radius:14px}
+.effort-track{position:absolute;inset:2px 0;border-radius:12px;overflow:hidden;background:var(--picker-track,#3c3c3c)}
+.effort-fill{position:absolute;inset:0;background:#3b82f6;clip-path:inset(0 calc(100% - var(--slider-pos)) 0 0)}
+.effort-ticks{position:absolute;inset:0 13px}
+.effort-ticks i{position:absolute;top:50%;width:4px;height:4px;background:var(--picker-tick,#8b8b8b);border-radius:50%;transform:translate(-50%,-50%);transition:background-color .22s,opacity .22s,filter .12s,transform .12s cubic-bezier(.2,0,0,1)}
+.effort-ticks i::before{content:"";position:absolute;inset:-6px}
+.effort-ticks i[data-selected=true]{background:#fff4}
+.effort-control[data-held=false] .effort-ticks i:hover{transform:translate(-50%,-50%) scale(2);filter:brightness(1.22)}
+.effort-control[data-premium=true]:not([data-fast=true]) .effort-ticks i,.effort-control[data-fast=true] .effort-ticks i[data-selected=true]{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.75);transition:opacity .4s .1s,transform .4s}
+.effort-handle{position:absolute;top:0;left:var(--slider-pos);width:28px;height:28px;transform:translateX(-50%);pointer-events:none}
+.effort-handle>i{position:absolute;inset:0;z-index:3;pointer-events:auto;background:var(--picker-thumb,#f0f0f0);border:.5px solid #ffffff24;border-radius:50%;box-shadow:0 1px 3px #0007;transform:scale(var(--thumb-scale,1))}
+.effort-control input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.effort-aurora{position:absolute;inset:-1px;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#595bfa,#924ff7 55%,#6a5cf9);
+  mask-image:linear-gradient(90deg,transparent calc(var(--effort-reveal) - 120px),#000 var(--effort-reveal));}
+.effort-aurora canvas{display:block;width:100%;height:100%;mix-blend-mode:luminosity}
+.effort-control[data-reveal=true] .effort-aurora{animation:effort-reveal 2s cubic-bezier(.2,0,0,1) both}
+@keyframes effort-reveal{from{--effort-reveal:100%}to{--effort-reveal:0%}}
+.effort-stars{position:absolute;inset:0;pointer-events:none;container-type:inline-size}
+.effort-stars i{position:absolute;top:0;width:3px;height:3px;border-radius:50%;background:#ffffffb8;box-shadow:0 0 5px #ffffff57;animation:effort-star var(--star-time) cubic-bezier(.45,0,.55,1) alternate infinite}
+@keyframes effort-star{from{transform:translate(-3px,var(--star-y)) scale(var(--star-scale))}to{transform:translate(4px,calc(23px - var(--star-y))) scale(var(--star-scale))}}
+.effort-control[data-fast=true] .effort-stars i{top:var(--star-y);animation:effort-streak var(--star-time) linear infinite}
+@keyframes effort-streak{0%{opacity:0;transform:translateX(100cqw) scale(var(--star-scale))}8%,92%{opacity:.86}to{opacity:0;transform:translateX(0) scale(var(--star-scale))}}
+.effort-burst{position:absolute;z-index:2;inset:0;pointer-events:none}
+.effort-burst>i{position:absolute;top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:#924ff7;animation:effort-burst .62s cubic-bezier(.25,1,.5,1) both}
+.effort-burst>i:nth-child(4n+3){background:#7859f8}
+.effort-burst>i:nth-child(4n+1):not(:first-child){background:#6e60f9}
+@keyframes effort-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.28)}100%{opacity:0;transform:translate(calc(-50% + var(--burst-x)),calc(-50% + var(--burst-y))) scale(.55)}}
+@media(prefers-reduced-motion:reduce){
+  .effort-control[data-premium] .effort-ticks i{transition:none}
+  .effort-control[data-reveal] .effort-aurora{animation:none}
+  .effort-stars,.effort-control[data-fast=true] .effort-stars i{top:var(--star-y);animation:effort-streak var(--star-time) linear infinite}
+@keyframes effort-streak{0%{opacity:0;transform:translateX(100cqw) scale(var(--star-scale))}8%,92%{opacity:.86}to{opacity:0;transform:translateX(0) scale(var(--star-scale))}}
+.effort-burst{display:none}
+}

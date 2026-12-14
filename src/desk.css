@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background:#181a1e;
+  --color-foreground:#e6e8ed;
+  --color-muted:#202229;
+  --color-muted-foreground:#a8afbd;
+  --color-border:#2d3038;
+  --color-input:#414657;
+  --color-primary:#a6b4fa;
+  --color-primary-foreground:#151b34;
+  --color-accent:#252830;
+  --color-accent-foreground:#e6e8ed;
+  --color-destructive:#ad424e;
+  --color-ring:#a1aff7;
+  --color-popover:#181a1e;
+  --color-popover-foreground:#e6e8ed;
+  --color-secondary:#262d44;
+  --color-secondary-foreground:#b6c2ff;
+}
+:root {
+  color-scheme:dark;
+  --ink:#e6e8ed;
+  --blue:#aab8ff;
+  --mute:#a8afbd;
+  --line:#2d3038;
+  --input:#414657;
+  --pale:#262d44;
+  --rail:#17181b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  font-size:100%; color:var(--ink); background:#121315;
+  font-synthesis:none; -webkit-font-smoothing:antialiased;
+}
+@layer base {
+  * { border-color:var(--line) }
+  button:not(:disabled), [role="menuitem"]:not([data-disabled]) { cursor:pointer }
+  svg { flex-shrink:0; stroke-width:1.8; width:1.125rem; height:1.125rem }
+  :focus-visible { outline:2px solid #acb9fb; outline-offset:2px }
+  ::selection { background:#343f6a; color:#e1e7ff }
+}
+[data-slot=button] { font-weight:550; border-radius:.55rem; transition-property:color,background-color,border-color,box-shadow }
+[data-slot=button][data-size=default] { height:2.5rem; padding-inline:1rem }
+[data-slot=button][data-variant=outline] { border-color:var(--input) }
+[data-slot=button][data-variant=default] { box-shadow:inset 0 1px 0 #ffffff28,0 1px 2px #12236a22 }
+[data-slot=input],[data-slot=textarea] { font-size:1rem; border-radius:.55rem; box-shadow:0 1px 2px #19203905 }
+[data-slot=input] { height:2.75rem }
+[data-slot=input]:focus,[data-slot=textarea]:focus { border-color:#899be6; box-shadow:0 0 0 3px #445ce419 }
+[data-slot=dropdown-menu-content] { min-width:10.75rem; max-width:min(20rem, calc(100vw - 1.5rem)); padding:.32rem; border-radius:.7rem; box-shadow:0 4px 16px #11183113, 0 1px 4px #11183108 }
+[data-slot=dropdown-menu-item] { min-height:2.35rem; border-radius:.4rem; padding:.45rem .7rem; gap:.65rem }
+[data-slot=dropdown-menu-item][data-variant=destructive] { color:#f2a3ab }
+[data-slot=dropdown-menu-item][data-variant=destructive] svg { color:inherit }
+[data-slot=dialog-overlay],[data-slot=sheet-overlay] { background:#00000099 }
+[data-slot=dialog-close] { width:2rem; height:2rem; display:grid; place-items:center; border-radius:.4rem; right:.9rem; top:1rem }
+[data-slot=dialog-close]:hover { background:#252830 }
