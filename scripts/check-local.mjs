@@ -39,9 +39,9 @@ try {
   const page = await fetch(origin)
   assert.equal(page.status,200)
   const html = await page.text()
-  assert.match(html,/rel="icon" href="\/dotex-mark\.svg"/)
+  assert.match(html,/rel="icon" href="\/dotex-favicon\.svg"/)
   assert.match(html,/rel="apple-touch-icon" href="\/dotex-icon-180\.png"/)
-  const mark = await fetch(origin+'/dotex-mark.svg')
+  const mark = await fetch(origin+'/dotex-favicon.svg')
   assert.equal(mark.headers.get('content-type'),'image/svg+xml')
   assert.match(await mark.text(),/<svg[\s>]/)
   const manifest = await fetch(origin+'/dotex.webmanifest')
@@ -50,7 +50,7 @@ try {
   assert.equal(meta.id,'/')
   assert.equal(meta.start_url,'/')
   assert.equal(meta.display,'standalone')
-  for (const {src,sizes} of [...meta.icons,{src:'/dotex-icon-180.png',sizes:'180x180'},{src:'/dotex-icon-32.png',sizes:'32x32'}]) {
+  for (const {src,sizes} of [...meta.icons,{src:'/dotex-icon-180.png',sizes:'180x180'},{src:'/dotex-favicon-16.png',sizes:'16x16'},{src:'/dotex-favicon-32.png',sizes:'32x32'}]) {
     const icon = await fetch(origin+src)
     assert.equal(icon.headers.get('content-type'),'image/png')
     const bytes = Buffer.from(await icon.arrayBuffer())

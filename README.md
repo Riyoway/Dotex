@@ -1,8 +1,10 @@
-# Dotex
+<p align="center">
+  <img src="./public/dotex-icon-192.png" alt="Dotex icon" width="112" height="112">
+</p>
+<h1 align="center">Dotex</h1>
+<p align="center">A private workspace for your chats, projects, and agent tasks.</p>
 
-<img src="./public/dotex-icon-192.png" alt="Dotex icon" width="88" height="88">
-
-A private web workspace for chatting with an agent, organizing requests, and reading the results in one place. Dotex keeps projects and chats separate; each chat has its own history and context note. Pin or drag chats and projects, collapse sidebar sections independently, and review milestones and results in the read-only work log.
+Dotex keeps projects and chats separate; each chat has its own history and context note. Pin or drag chats and projects, collapse sidebar sections independently, and review milestones and results in the read-only work log.
 
 ## Set up with your Dot
 
