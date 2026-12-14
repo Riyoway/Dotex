@@ -11,10 +11,10 @@ Dotex keeps projects and chats separate; each chat has its own history and conte
 Paste this into your Dot chat:
 
 ```text
-Use https://github.com/Riyoway/Dotex to set up my own private Dotex in your Dot cloud workspace. Publish it as a ChatGPT Site that only I can access. Adapt the queue to private persistent storage and use this Dot to check requests and write replies back to the same web chat. Honor my chosen model and effort for delegated work; if you can’t use them, ask in that web chat before doing the work. Verify one test request and reply, then give me the Site link. Don’t use my PC or start a separate Work/Codex task. If private hosting, storage, or scheduling isn’t available, tell me what’s missing.
+Use https://github.com/Riyoway/Dotex to set up my own private Dotex in your Dot cloud workspace. Publish it as a ChatGPT Site that only I can access. Adapt the queue to private persistent storage and use this Dot to check requests and write replies back to the same web chat. Use the exact model and effort I choose when native Dot delegation is available. If it is temporarily unavailable, keep the request queued and recheck when it can run, including alongside other independent requests I’ve already made. Don’t ask me to resubmit, and don’t switch models, start Work/Codex, or use an external API without my approval. Verify one test request and reply, then give me the Site link. Don’t use my PC or start a separate Work/Codex task. If private hosting, storage, or scheduling isn’t available, tell me what’s missing.
 ```
 
-This asks your Dot to adapt and deploy the source using its own available tools. It is not a one-click installer and does not sync existing chats. The instructions below are for the separate standalone version.
+This asks your Dot to adapt and deploy the source using its own available tools. It is not a one-click installer and does not sync existing chats. Model and effort selections travel with each request; they do not change the model of the current Dot chat. An isolated request may not start immediately. The instructions below are for the separate standalone version.
 
 ## Run locally
 
